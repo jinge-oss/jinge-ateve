@@ -1,0 +1,172 @@
+{
+  "metric": "Query-macro NDCG@10 over judged candidates, using stand-alone linear ranking scores.",
+  "splits": {
+    "train_in_sample": {
+      "queries": 2550,
+      "scope": "The full development refit evaluated on its own training queries."
+    },
+    "development_oof": {
+      "queries": 2550,
+      "folds": 5,
+      "scope": "Query-level out-of-fold predictions on the development cohort. Some configurations were selected using these scores."
+    },
+    "historical_test": {
+      "queries": 638,
+      "scope": "Development refits evaluated on the previously examined historical test cohort."
+    }
+  },
+  "paired_intervals": {
+    "level": 0.95,
+    "bootstrap_resamples": 10000,
+    "method": "Percentile intervals from resampling matched queries with replacement and recomputing the mean difference. Intervals are unadjusted for multiple comparisons.",
+    "width_comparison_direction": "X104 minus X74 for the same scoring method and C.",
+    "objective_and_compact_table_direction": "Configuration minus the 104-feature uniform pairwise C=10 baseline."
+  },
+  "primary_reference": {
+    "configuration": "Uniform pairwise, C=10",
+    "features": 104,
+    "train_in_sample_ndcg_at_10": 0.779720228007451,
+    "development_oof_ndcg_at_10": 0.7713646626387456,
+    "historical_test_ndcg_at_10": 0.7632111637913263
+  },
+  "additional_width_references": [
+    {
+      "configuration": "X104 expected grade, C=0.001 (development-selected)",
+      "features": 104,
+      "train_in_sample_ndcg_at_10": 0.7673162123996016,
+      "development_oof_ndcg_at_10": 0.7649455993020703,
+      "historical_test_ndcg_at_10": 0.7548501508703943
+    },
+    {
+      "configuration": "Coefficient-reselected 74-feature expected grade, C=0.01",
+      "features": 74,
+      "train_in_sample_ndcg_at_10": 0.7688553831872972,
+      "development_oof_ndcg_at_10": 0.7629505922817441,
+      "historical_test_ndcg_at_10": 0.7580431838588955
+    },
+    {
+      "configuration": "Earlier 94-feature expected grade, C=0.01",
+      "features": 94,
+      "train_in_sample_ndcg_at_10": 0.7586578070612637,
+      "development_oof_ndcg_at_10": 0.7550747841751002,
+      "historical_test_ndcg_at_10": 0.7493975060189887
+    },
+    {
+      "configuration": "X104 uniform pairwise, C=0.1 (development-selected)",
+      "features": 104,
+      "train_in_sample_ndcg_at_10": 0.7796480886917087,
+      "development_oof_ndcg_at_10": 0.7720774662282224,
+      "historical_test_ndcg_at_10": 0.7614125508162624
+    },
+    {
+      "configuration": "X104 gain-gap-weighted pairwise, C=10 (development-selected)",
+      "features": 104,
+      "train_in_sample_ndcg_at_10": 0.7788061416774152,
+      "development_oof_ndcg_at_10": 0.772127746537833,
+      "historical_test_ndcg_at_10": 0.7617075747104796
+    }
+  ],
+  "width_comparison": {
+    "matched_configurations": 7,
+    "positive_historical_test_deltas": 7,
+    "historical_test_intervals_above_zero": 5,
+    "historical_test_delta_range_ndcg_at_10": [
+      0.0052413329210898585,
+      0.0119803272440131
+    ],
+    "uniform_pairwise_c10": {
+      "historical_test_delta_ndcg_at_10": 0.0119803272440131,
+      "historical_test_paired_ci95": [
+        0.004357381051487233,
+        0.019638821651653666
+      ]
+    }
+  },
+  "compact_interaction_effects": [
+    {
+      "comparison": "Pruning from 104 to 84 features without interactions",
+      "development_oof": {
+        "delta_ndcg_at_10": 0.0011387684539923637,
+        "paired_ci95": [
+          -0.0001867659376908888,
+          0.0024742903174602817
+        ]
+      },
+      "historical_test": {
+        "delta_ndcg_at_10": -0.0003487226522550375,
+        "paired_ci95": [
+          -0.0016821022428601927,
+          0.001281745160656642
+        ]
+      }
+    },
+    {
+      "comparison": "Adding all three interactions to the 104-feature model",
+      "development_oof": {
+        "delta_ndcg_at_10": 0.0012931659414648375,
+        "paired_ci95": [
+          -0.0006128208894042709,
+          0.0033239244612529866
+        ]
+      },
+      "historical_test": {
+        "delta_ndcg_at_10": 0.0013704710188520279,
+        "paired_ci95": [
+          -0.0013268668929890214,
+          0.004138160746472601
+        ]
+      }
+    },
+    {
+      "comparison": "Adding all three interactions to the 84-feature model",
+      "development_oof": {
+        "delta_ndcg_at_10": -0.00020431005598973843,
+        "paired_ci95": [
+          -0.0020563211572817834,
+          0.001656195997091962
+        ]
+      },
+      "historical_test": {
+        "delta_ndcg_at_10": 0.0016041640111241532,
+        "paired_ci95": [
+          -0.0014143793514002313,
+          0.004770607525247412
+        ]
+      }
+    },
+    {
+      "comparison": "87-feature model with all three interactions versus the 104-feature baseline",
+      "development_oof": {
+        "delta_ndcg_at_10": 0.0009344583980026253,
+        "paired_ci95": [
+          -0.0010858032375279346,
+          0.0030185687677715626
+        ]
+      },
+      "historical_test": {
+        "delta_ndcg_at_10": 0.0012554413588691156,
+        "paired_ci95": [
+          -0.0020459406316077813,
+          0.004692514839414843
+        ]
+      }
+    },
+    {
+      "comparison": "Interaction gain on the 84-feature base minus interaction gain on the 104-feature base",
+      "development_oof": {
+        "delta_ndcg_at_10": -0.0014974759974545758,
+        "paired_ci95": [
+          -0.002994686316981945,
+          -2.6923736275724596e-05
+        ]
+      },
+      "historical_test": {
+        "delta_ndcg_at_10": 0.000233692992272124,
+        "paired_ci95": [
+          -0.002211071357594998,
+          0.002684921127664439
+        ]
+      }
+    }
+  ]
+}
