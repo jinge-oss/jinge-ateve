@@ -1,0 +1,11 @@
+{
+  "data": "Only the frozen 2550 development and 638 historical queries of the same benchmark.",
+  "roles": ["original73", "optimized73", "original64", "optimized64", "anchor88"],
+  "K": [3, 5, 8, 10],
+  "primary": "Query-macro NDCG@10 relative to the complete judged URL-level ideal in the original candidate pool. Candidates with equal scores follow frozen source order.",
+  "selection": "Before reading historical cascade scores for this run, select the highest development OOF NDCG at each K. If exactly tied within 1e-12 list all tied models. K=10 is a no-pruning control. Also report the highest development score among budgets which actually prune, and the full cost/quality curve. No production cost target is assumed.",
+  "training": "Five previously frozen LR recipes and their archived feature masks per fold. The X74 LambdaRank recipe is fixed; each outer training set uses the other four folds for internal early stopping, followed by refit on all outer training queries. One shared GBDT per fold. No fold under evaluation chooses its own iteration count.",
+  "loss_decomposition": "capacity=1-ideal_output_K; selection=ideal_output_K-ideal_selected_K; order=ideal_selected_K-actual_cascade. All three terms use the same complete judged IDCG and sum to 1-actual_cascade.",
+  "controls": ["full_pool_gbdt", "gbdt_output_K", "source_prefix_K_then_gbdt", "same_LR_shortlist_LR_order", "ideal_reranking_same_shortlist"],
+  "reporting": "All-query estimates are primary; report fold scores, query-paired percentile bootstrap intervals and fully judged pool sensitivity. Historical comparisons are retrospective replication of previously studied queries. Do not use historical outcomes to reselect K or a model."
+}

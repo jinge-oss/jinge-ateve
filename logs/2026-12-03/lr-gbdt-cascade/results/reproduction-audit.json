@@ -1,0 +1,235 @@
+{
+  "status": "verified",
+  "scope": "Frozen 2550 development and 638 historical only.",
+  "stages": [
+    "lr",
+    "gbdt",
+    "evaluate-development",
+    "errors-development",
+    "evaluate-historical",
+    "errors-historical",
+    "summarize",
+    "pool-development",
+    "pool-historical"
+  ],
+  "reproduction_script_sha256": "6a54eab056bb3d6805c9b0f92e6cdb834e8ed23f717f34352b39154ea195922f",
+  "csv": {
+    "files": 28,
+    "data_rows": 284436,
+    "byte_identical": 28,
+    "max_abs_float_delta": 0.0
+  },
+  "score_arrays": {
+    "lr/results/scores.npz": {
+      "keys": [
+        "row_indices",
+        "fold_by_row",
+        "label_to_pool",
+        "dev_row_indices",
+        "holdout_row_indices",
+        "original73",
+        "optimized73",
+        "original64",
+        "optimized64",
+        "anchor88"
+      ],
+      "row_count": 30705,
+      "exact_arrays": true,
+      "byte_identical": true
+    },
+    "gbdt/results/scores.npz": {
+      "keys": [
+        "gbdt",
+        "row_indices",
+        "fold_by_row",
+        "pool_row_indices",
+        "query_indices",
+        "gbdt_archive_outer_stopped"
+      ],
+      "row_count": 30705,
+      "exact_arrays": true,
+      "byte_identical": true
+    },
+    "pool-check/development/pool-scores.npz": {
+      "keys": [
+        "pool_row_indices",
+        "fold_by_pool_row",
+        "original73",
+        "optimized73",
+        "original64",
+        "optimized64",
+        "anchor88",
+        "gbdt"
+      ],
+      "row_count": 25385,
+      "exact_arrays": true,
+      "byte_identical": true
+    },
+    "pool-check/historical/pool-scores.npz": {
+      "keys": [
+        "pool_row_indices",
+        "fold_by_pool_row",
+        "original73",
+        "optimized73",
+        "original64",
+        "optimized64",
+        "anchor88",
+        "gbdt"
+      ],
+      "row_count": 6360,
+      "exact_arrays": true,
+      "byte_identical": true
+    }
+  },
+  "exact_gbdt_model_files": [
+    "gbdt/results/full-development-x74.txt",
+    "gbdt/results/outer-0-x74.txt",
+    "gbdt/results/outer-1-x74.txt",
+    "gbdt/results/outer-2-x74.txt",
+    "gbdt/results/outer-3-x74.txt",
+    "gbdt/results/outer-4-x74.txt"
+  ],
+  "verified_json": [
+    "development/development-lock.json",
+    "development/audit.json",
+    "historical/audit.json",
+    "comparison/audit.json",
+    "gbdt/results/protocol.json",
+    "gbdt/results/summary.json",
+    "pool-check/development/audit.json",
+    "pool-check/historical/audit.json"
+  ],
+  "development_lock": {
+    "sha256": "310d241e23b6071189439c4c587eb9f1599a21d78133f03bdda3e0d162c988dd",
+    "leading_roles_by_k": {
+      "3": [
+        "optimized73"
+      ],
+      "5": [
+        "optimized64"
+      ],
+      "8": [
+        "anchor88"
+      ],
+      "10": [
+        "original73",
+        "optimized73",
+        "original64",
+        "optimized64",
+        "anchor88"
+      ]
+    }
+  },
+  "independent_and_archived_parity": {
+    "dev": {
+      "query_model_budget_rows": 51000,
+      "independent_max_error": 4.579669976578771e-16,
+      "historical_archive_max_error": null
+    },
+    "historical": {
+      "query_model_budget_rows": 12760,
+      "independent_max_error": 4.718447854656915e-16,
+      "historical_archive_max_error": 0.0
+    }
+  },
+  "full_gbdt_archive_bridge": {
+    "sha256": "f36e92a0736c12b53877207758f8fe3aec0f1577d4c95a1bab128583d234adc5",
+    "max_absolute_candidate_score_difference": 0
+  },
+  "locked_pruning_table": [
+    {
+      "split": "dev",
+      "K": "3",
+      "role": "optimized73",
+      "ndcg": "0.5540756888191809"
+    },
+    {
+      "split": "dev",
+      "K": "5",
+      "role": "optimized64",
+      "ndcg": "0.6515623500783853"
+    },
+    {
+      "split": "dev",
+      "K": "8",
+      "role": "anchor88",
+      "ndcg": "0.7385268382800736"
+    },
+    {
+      "split": "historical",
+      "K": "3",
+      "role": "optimized73",
+      "ndcg": "0.5497606079077559"
+    },
+    {
+      "split": "historical",
+      "K": "5",
+      "role": "optimized64",
+      "ndcg": "0.6545665288729199"
+    },
+    {
+      "split": "historical",
+      "K": "8",
+      "role": "anchor88",
+      "ndcg": "0.7444904326826107"
+    }
+  ],
+  "temporary_work_directory_removed": true,
+  "public_release_replay": {
+    "public_script_sha256": "db3ecc90ac79562c26d93f47bbb91e90fbfd6bc4b806af42dc052593192765c7",
+    "gap_experiment_sha256": {
+      "metrics.csv": "49aeae7452c41178ee4f85d84ac1a44085d1ecd9059a683a7585366644b1166f",
+      "per-query.csv": "c819fa1aea6359980e26106de13a15c73020a10cddbbfed9c48dd81759ed4272"
+    },
+    "trained_score_files": {
+      "lr/results/scores.npz": "88b924c0230cce793f45b84503cbd10d4b48fa273cef047709d845c66ff47bae",
+      "gbdt/results/scores.npz": "b4cae6255274ea383fb228fce136b8a2bec7765dbafab89a4f7a06e748b5dc05"
+    },
+    "gbdt_models": {
+      "full-development-x74.txt": "f36e92a0736c12b53877207758f8fe3aec0f1577d4c95a1bab128583d234adc5",
+      "outer-0-x74.txt": "1e8b71a284d25be89bd4f90b3aca5af2411feb5dff666ff6b30e3d3ea99179c4",
+      "outer-1-x74.txt": "46e0fc1dc30e0729318398506a72482d45bb7cd833cb5510a791ec5653b20e5a",
+      "outer-2-x74.txt": "d593ae91637ca003ab06d6fad2c94dae2bf3d6239652d4d7485662666b85e8f0",
+      "outer-3-x74.txt": "6c373c1f2c2ad3da142e8703ea5a767f5bc9d641efb965cc899150122ff5e46d",
+      "outer-4-x74.txt": "990e74c224de22746e02ea0542f29c90c6843ee0a97e2ce290cb68b68238c415"
+    },
+    "tables": {
+      "cascade-by-model.csv": {
+        "data_rows": 40,
+        "sha256": "cbf06e5eb7432ee853a009b818a7885a8b091990d859f1532b8c7d9add3579f0"
+      },
+      "case-examples.csv": {
+        "data_rows": 19,
+        "sha256": "53abfe2af0660f281a226a27fcf19b419d3052a27479385b98d3983dd835ce57"
+      },
+      "controls.csv": {
+        "data_rows": 160,
+        "sha256": "00114ce39f065511a75cbf4aea8e2d251ad1ec5efbd92c0f461db479f824f045"
+      },
+      "high-grade-errors.csv": {
+        "data_rows": 120,
+        "sha256": "dec4b064f4d0877f105a577447de7f19cf03a5e27cb7d8b4689ff6fa2e95f6cf"
+      },
+      "loss-breakdown.csv": {
+        "data_rows": 40,
+        "sha256": "b9dc5bbb8cc77c6f142fab441d965b643eff8ff88cac924cdbf60dde7eda1e9f"
+      },
+      "pool-sensitivity.csv": {
+        "data_rows": 40,
+        "sha256": "af0148c2d1613b7eb63315a6fbae6d8c364cad81bc98c7adf07bc8a0993824cf"
+      }
+    },
+    "query_level_comparison": {
+      "dev": {
+        "query_model_budget_rows": 51000,
+        "independent_max_error": 4.579669976578771e-16,
+        "historical_archive_max_error": null
+      },
+      "historical": {
+        "query_model_budget_rows": 12760,
+        "independent_max_error": 4.718447854656915e-16,
+        "historical_archive_max_error": 0.0
+      }
+    }
+  }
+}
